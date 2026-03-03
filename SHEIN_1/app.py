@@ -252,22 +252,31 @@ def _save_feishu_cache(data):
         pass
 
 def _get_feishu_from_secrets():
-    """若部署时在后台配置了 Secrets，则返回飞书凭据且不在页面展示，避免同事看到。"""
+    """若部署时在后台配置了 Secrets 或环境变量，则返回飞书凭据且不在页面展示，避免同事看到。"""
+    # 1) Streamlit Cloud：st.secrets
     try:
         s = getattr(st, "secrets", None)
-        if not s:
-            return None
-        # 支持两种格式：st.secrets["feishu"] 或 st.secrets["feishu_app_id"] 等
-        feishu = s.get("feishu") if hasattr(s, "get") else None
-        if isinstance(feishu, dict) and all(k in feishu for k in ("app_id", "app_secret", "app_token", "table_id")):
-            return feishu
-        if all(s.get(k) for k in ("feishu_app_id", "feishu_app_secret", "feishu_app_token", "feishu_table_id")):
-            return {
-                "app_id": s["feishu_app_id"],
-                "app_secret": s["feishu_app_secret"],
-                "app_token": s["feishu_app_token"],
-                "table_id": s["feishu_table_id"],
-            }
+        if s and hasattr(s, "get"):
+            feishu = s.get("feishu")
+            if isinstance(feishu, dict) and all(k in feishu for k in ("app_id", "app_secret", "app_token", "table_id")):
+                return feishu
+            if all(s.get(k) for k in ("feishu_app_id", "feishu_app_secret", "feishu_app_token", "feishu_table_id")):
+                return {
+                    "app_id": s["feishu_app_id"],
+                    "app_secret": s["feishu_app_secret"],
+                    "app_token": s["feishu_app_token"],
+                    "table_id": s["feishu_table_id"],
+                }
+    except Exception:
+        pass
+    # 2) 环境变量（Glitch / Railway / 自建等）
+    try:
+        a = os.environ.get("FEISHU_APP_ID") or os.environ.get("feishu_app_id")
+        b = os.environ.get("FEISHU_APP_SECRET") or os.environ.get("feishu_app_secret")
+        c = os.environ.get("FEISHU_APP_TOKEN") or os.environ.get("feishu_app_token")
+        d = os.environ.get("FEISHU_TABLE_ID") or os.environ.get("feishu_table_id")
+        if a and b and c and d:
+            return {"app_id": a, "app_secret": b, "app_token": c, "table_id": d}
     except Exception:
         pass
     return None
