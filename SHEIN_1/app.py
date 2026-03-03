@@ -251,45 +251,71 @@ def _save_feishu_cache(data):
     except:
         pass
 
+def _get_feishu_from_secrets():
+    """若部署时在后台配置了 Secrets，则返回飞书凭据且不在页面展示，避免同事看到。"""
+    try:
+        s = getattr(st, "secrets", None)
+        if not s:
+            return None
+        # 支持两种格式：st.secrets["feishu"] 或 st.secrets["feishu_app_id"] 等
+        feishu = s.get("feishu") if hasattr(s, "get") else None
+        if isinstance(feishu, dict) and all(k in feishu for k in ("app_id", "app_secret", "app_token", "table_id")):
+            return feishu
+        if all(s.get(k) for k in ("feishu_app_id", "feishu_app_secret", "feishu_app_token", "feishu_table_id")):
+            return {
+                "app_id": s["feishu_app_id"],
+                "app_secret": s["feishu_app_secret"],
+                "app_token": s["feishu_app_token"],
+                "table_id": s["feishu_table_id"],
+            }
+    except Exception:
+        pass
+    return None
+
+# 优先使用部署后台配置的 Secrets（仅管理员可见，同事页面不展示）
+_feishu_from_secrets = _get_feishu_from_secrets()
+
 with st.sidebar:
     st.header("🔗 飞书多维表格配置")
-    st.caption("填入凭证以动态获取最新字段（输入一次自动记住）")
-    
-    # 优先从独立缓存 → 再从模板配置 → 最后为空
-    _fs_cache = _load_feishu_cache()
-    saved_fs = _fs_cache or st.session_state.config_mapping.get("_feishu_auth", {})
-    
-    fs_app_id = st.text_input("App ID (自建应用)", value=saved_fs.get("app_id", ""))
-    fs_app_secret = st.text_input("App Secret", type="password", value=saved_fs.get("app_secret", ""))
-    fs_app_token = st.text_input("App Token (多维表格)", value=saved_fs.get("app_token", ""))
-    fs_table_id = st.text_input("Table ID (数据表)", value=saved_fs.get("table_id", ""))
-    
+    if _feishu_from_secrets:
+        st.caption("飞书凭证已由管理员在后台配置，可直接使用，不会在页面上显示。")
+        saved_fs = _feishu_from_secrets
+        fs_app_id = saved_fs["app_id"]
+        fs_app_secret = saved_fs["app_secret"]
+        fs_app_token = saved_fs["app_token"]
+        fs_table_id = saved_fs["table_id"]
+    else:
+        st.caption("填入凭证以动态获取最新字段（输入一次自动记住）")
+        _fs_cache = _load_feishu_cache()
+        saved_fs = _fs_cache or st.session_state.config_mapping.get("_feishu_auth", {})
+        fs_app_id = st.text_input("App ID (自建应用)", value=saved_fs.get("app_id", ""))
+        fs_app_secret = st.text_input("App Secret", type="password", value=saved_fs.get("app_secret", ""))
+        fs_app_token = st.text_input("App Token (多维表格)", value=saved_fs.get("app_token", ""))
+        fs_table_id = st.text_input("Table ID (数据表)", value=saved_fs.get("table_id", ""))
+
     if st.button("🔌 测试连接并获取飞书字段", use_container_width=True):
         if not all([fs_app_id, fs_app_secret, fs_app_token, fs_table_id]):
             st.error("请完整填写上方 4 个飞书凭证字段")
         else:
             with st.spinner("正在安全连接飞书开放平台..."):
                 try:
-                    # 第一步：鉴权拿 Token
                     token = get_feishu_tenant_token(fs_app_id, fs_app_secret)
-                    # 第二步：获取表格字段
                     fields = fetch_feishu_bitable_fields(token, fs_app_token, fs_table_id)
-                    
                     if not fields:
                         st.warning("请求成功，但该表格中似乎没有任何字段/列！")
                         st.session_state.feishu_fields = []
                     else:
                         st.session_state.feishu_fields = fields
-                        # 缓存凭证到 config_mapping 和独立文件
-                        _auth_data = {
-                            "app_id": fs_app_id,
-                            "app_secret": fs_app_secret,
-                            "app_token": fs_app_token,
-                            "table_id": fs_table_id
-                        }
-                        st.session_state.config_mapping["_feishu_auth"] = _auth_data
-                        _save_feishu_cache(_auth_data)
-                        st.success(f"✅ 成功连接！已拉取到 {len(fields)} 个字段。凭据已自动保存。")
+                        if not _feishu_from_secrets:
+                            _auth_data = {
+                                "app_id": fs_app_id,
+                                "app_secret": fs_app_secret,
+                                "app_token": fs_app_token,
+                                "table_id": fs_table_id
+                            }
+                            st.session_state.config_mapping["_feishu_auth"] = _auth_data
+                            _save_feishu_cache(_auth_data)
+                        st.success(f"✅ 成功连接！已拉取到 {len(fields)} 个字段。" + ("" if _feishu_from_secrets else "凭据已自动保存。"))
                 except requests.exceptions.HTTPError as he:
                     st.error(f"网络异常 (HTTP {he.response.status_code}): 请检查 ID 是否存在或格式正确。")
                 except Exception as e:
@@ -1589,16 +1615,19 @@ elif st.session_state.current_step == "step2":
     _tpl_name = st.session_state.get('s2_template_name', '')
     st.caption(f"当前模板: **{_tpl_name}** — 共 {len([k for k in _tpl if not k.startswith('_')])} 个字段配置")
 
-    # ── 2. 飞书凭证（从模板自动读取） ─────────────────────────────
-    _fs_auth = _tpl.get("_feishu_auth", {})
+    # ── 2. 飞书凭证：优先用后台 Secrets，其次用模板内保存的 ─────────────────────────────
+    _fs_auth = _get_feishu_from_secrets() or _tpl.get("_feishu_auth") or {}
     _has_auth = all(_fs_auth.get(k) for k in ["app_id", "app_secret", "app_token", "table_id"])
 
     if not _has_auth:
-        st.error("⚠️ 该模板中没有保存飞书凭证，请返回第一步配置并重新保存模板。")
+        st.error("⚠️ 未配置飞书凭证：请在侧栏填写并测试连接，或由管理员在部署后台配置 Secrets。")
         st.stop()
 
-    with st.expander("🔗 飞书凭证（自动读取自模板）", expanded=False):
-        st.json(_fs_auth)
+    if _get_feishu_from_secrets():
+        st.caption("🔗 飞书凭证已由管理员在后台配置，页面不展示。")
+    else:
+        with st.expander("🔗 飞书凭证（自动读取自模板）", expanded=False):
+            st.json(_fs_auth)
 
     # --- 状态缓存初始化 ---
     if 's2_persisted_values' not in st.session_state:
