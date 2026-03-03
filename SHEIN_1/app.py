@@ -233,22 +233,31 @@ def search_feishu_record(token: str, app_token: str, table_id: str,
 # ---------- 侧边栏：飞书环境配置区 ----------
 FEISHU_CACHE_FILE = CONFIG_DIR / "feishu_auth.json"
 
+def _is_deployed():
+    """是否处于「已部署」环境：部署时在后台设 DEPLOYED=1，则不再读写飞书凭证文件，每人仅用自己当次填的 API，互不看到。"""
+    v = os.environ.get("DEPLOYED", "").strip().lower()
+    return v in ("1", "true", "yes")
+
 def _load_feishu_cache():
-    """从独立缓存文件加载飞书凭据"""
+    """从独立缓存文件加载飞书凭据；部署环境下不读文件，实现环境隔离（每人只看自己的）。"""
+    if _is_deployed():
+        return {}
     if FEISHU_CACHE_FILE.exists():
         try:
             with open(FEISHU_CACHE_FILE, 'r', encoding='utf-8') as f:
                 return json.load(f)
-        except:
+        except Exception:
             pass
     return {}
 
 def _save_feishu_cache(data):
-    """保存飞书凭据到独立缓存文件"""
+    """保存飞书凭据到独立缓存文件；部署环境下不写文件，避免同事的 API 被其他人看到。"""
+    if _is_deployed():
+        return
     try:
         with open(FEISHU_CACHE_FILE, 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
-    except:
+    except Exception:
         pass
 
 def _get_feishu_from_secrets():
