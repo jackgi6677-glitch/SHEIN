@@ -1,0 +1,354 @@
+{
+  "_feishu_auth": {
+    "app_id": "cli_a74456f3d8795013",
+    "app_secret": "JcIm6CCKVBqsi4YcJPfFJcYkTxtaL1ZI",
+    "app_token": "HfOrbTWhyaP2tTsLKHscXcI6nle",
+    "table_id": "tblUnd94dyL3Wrtq"
+  },
+  "货号": {
+    "type": "manual"
+  },
+  "卖家SKU": {
+    "type": "manual"
+  },
+  "默认商品名称[zh-cn]": {
+    "type": "manual"
+  },
+  "多语言商品名称[ar]": {
+    "type": "manual"
+  },
+  "多语言商品名称[cs-cz]": {
+    "type": "manual"
+  },
+  "多语言商品名称[de]": {
+    "type": "manual"
+  },
+  "多语言商品名称[el-gr]": {
+    "type": "manual"
+  },
+  "多语言商品名称[en]": {
+    "type": "manual"
+  },
+  "多语言商品名称[es]": {
+    "type": "manual"
+  },
+  "多语言商品名称[fr]": {
+    "type": "manual"
+  },
+  "多语言商品名称[he]": {
+    "type": "manual"
+  },
+  "多语言商品名称[id]": {
+    "type": "manual"
+  },
+  "多语言商品名称[it]": {
+    "type": "manual"
+  },
+  "多语言商品名称[ja]": {
+    "type": "manual"
+  },
+  "多语言商品名称[ko]": {
+    "type": "manual"
+  },
+  "多语言商品名称[nl]": {
+    "type": "manual"
+  },
+  "多语言商品名称[pl]": {
+    "type": "manual"
+  },
+  "多语言商品名称[pt-br]": {
+    "type": "manual"
+  },
+  "多语言商品名称[pt-pt]": {
+    "type": "manual"
+  },
+  "多语言商品名称[ru]": {
+    "type": "manual"
+  },
+  "多语言商品名称[sv]": {
+    "type": "manual"
+  },
+  "多语言商品名称[th]": {
+    "type": "manual"
+  },
+  "多语言商品名称[tr]": {
+    "type": "manual"
+  },
+  "多语言商品名称[vi]": {
+    "type": "manual"
+  },
+  "多语言商品名称[zh-tw]": {
+    "type": "manual"
+  },
+  "默认商品描述[zh-cn]": {
+    "type": "manual"
+  },
+  "多语言商品描述[ar]": {
+    "type": "manual"
+  },
+  "多语言商品描述[cs-cz]": {
+    "type": "manual"
+  },
+  "多语言商品描述[de]": {
+    "type": "manual"
+  },
+  "多语言商品描述[el-gr]": {
+    "type": "manual"
+  },
+  "多语言商品描述[en]": {
+    "type": "manual"
+  },
+  "多语言商品描述[es]": {
+    "type": "manual"
+  },
+  "多语言商品描述[fr]": {
+    "type": "manual"
+  },
+  "多语言商品描述[he]": {
+    "type": "manual"
+  },
+  "多语言商品描述[id]": {
+    "type": "manual"
+  },
+  "多语言商品描述[it]": {
+    "type": "manual"
+  },
+  "多语言商品描述[ja]": {
+    "type": "manual"
+  },
+  "多语言商品描述[ko]": {
+    "type": "manual"
+  },
+  "多语言商品描述[nl]": {
+    "type": "manual"
+  },
+  "多语言商品描述[pl]": {
+    "type": "manual"
+  },
+  "多语言商品描述[pt-br]": {
+    "type": "manual"
+  },
+  "多语言商品描述[pt-pt]": {
+    "type": "manual"
+  },
+  "多语言商品描述[ru]": {
+    "type": "manual"
+  },
+  "多语言商品描述[sv]": {
+    "type": "manual"
+  },
+  "多语言商品描述[th]": {
+    "type": "manual"
+  },
+  "多语言商品描述[tr]": {
+    "type": "manual"
+  },
+  "多语言商品描述[vi]": {
+    "type": "manual"
+  },
+  "多语言商品描述[zh-tw]": {
+    "type": "manual"
+  },
+  "品牌": {
+    "type": "feishu",
+    "feishu_key": "货号概述"
+  },
+  "商品IP": {
+    "type": "fixed_single",
+    "value": ""
+  },
+  "首图": {
+    "type": "image"
+  },
+  "方块图": {
+    "type": "image"
+  },
+  "色块图": {
+    "type": "image"
+  },
+  "细节图1": {
+    "type": "image"
+  },
+  "细节图2": {
+    "type": "image"
+  },
+  "细节图3": {
+    "type": "image"
+  },
+  "细节图4": {
+    "type": "image"
+  },
+  "细节图5": {
+    "type": "image"
+  },
+  "细节图6": {
+    "type": "image"
+  },
+  "细节图7": {
+    "type": "image"
+  },
+  "细节图8": {
+    "type": "image"
+  },
+  "细节图9": {
+    "type": "image"
+  },
+  "细节图10": {
+    "type": "image"
+  },
+  "库存": {
+    "type": "feishu",
+    "feishu_key": "库存"
+  },
+  "重量": {
+    "type": "feishu",
+    "feishu_key": "重(g)产品包装重"
+  },
+  "重量单位": {
+    "type": "fixed_single"
+  },
+  "长": {
+    "type": "feishu",
+    "feishu_key": "长(cm)产品包装"
+  },
+  "宽": {
+    "type": "feishu",
+    "feishu_key": "宽(cm)产品包装"
+  },
+  "高": {
+    "type": "feishu",
+    "feishu_key": "高(cm)产品包装"
+  },
+  "长宽高单位": {
+    "type": "fixed_single"
+  },
+  "包装类型": {
+    "type": "fixed_single"
+  },
+  "件数-类型": {
+    "type": "fixed_single"
+  },
+  "件数-数量": {
+    "type": "fixed_text",
+    "value": "1",
+    "feishu_key": ""
+  },
+  "件数-单位": {
+    "type": "fixed_single"
+  },
+  "SKU图": {
+    "type": "image"
+  },
+  "价格": {
+    "type": "feishu",
+    "feishu_key": "SHEIN/TK全托管上传价格￥"
+  },
+  "建议零售价货币": {
+    "type": "fixed_text",
+    "value": "CNY",
+    "feishu_key": ""
+  },
+  "建议零售价": {
+    "type": "feishu",
+    "feishu_key": "SHEIN/TK全托管上传价格￥"
+  },
+  "上架方式": {
+    "type": "fixed_single",
+    "value": "自动上架(1)"
+  },
+  "首次期望上架日期": {
+    "type": "fixed_text",
+    "value": "",
+    "feishu_key": ""
+  },
+  "规格1（主规格）": {
+    "type": "fixed_single",
+    "value": "颜色(27)"
+  },
+  "规格1内容": {
+    "type": "fixed_single",
+    "value": "多色"
+  },
+  "规格2": {
+    "type": "fixed_single",
+    "value": "-- 不填 --"
+  },
+  "规格2内容": {
+    "type": "fixed_single",
+    "value": ""
+  },
+  "规格3": {
+    "type": "fixed_single",
+    "value": "-- 不填 --"
+  },
+  "规格3内容": {
+    "type": "fixed_single",
+    "value": ""
+  },
+  "成分(62)": {
+    "type": "fixed_multi"
+  },
+  "包含电池(8)": {
+    "type": "fixed_single"
+  },
+  "电源(147)": {
+    "type": "fixed_multi"
+  },
+  "材质(160)": {
+    "type": "fixed_single"
+  },
+  "织造方式(1000062)": {
+    "type": "fixed_single"
+  },
+  "适用年龄(1000077)": {
+    "type": "fixed_multi"
+  },
+  "关税种类(1000407)": {
+    "type": "fixed_single"
+  },
+  "制作工艺(1000429)": {
+    "type": "fixed_single"
+  },
+  "木材种类(1000439)": {
+    "type": "fixed_single"
+  },
+  "是否自粘(1000448)": {
+    "type": "fixed_multi"
+  },
+  "敏感类别(1000462)": {
+    "type": "fixed_multi"
+  },
+  "产品型号(1000546)": {
+    "type": "feishu"
+  },
+  "次要材质(1000547)": {
+    "type": "fixed_multi"
+  },
+  "镀贵金属类型(1000561)": {
+    "type": "fixed_single"
+  },
+  "是否发泡(1000565)": {
+    "type": "fixed_single"
+  },
+  "是否印制(1000567)": {
+    "type": "fixed_single"
+  },
+  "是否编结(1000576)": {
+    "type": "fixed_single"
+  },
+  "产品功能(1000616)": {
+    "type": "fixed_multi"
+  },
+  "NCM-BR专属(1000714)": {
+    "type": "fixed_single"
+  },
+  "节日(1001137)": {
+    "type": "fixed_multi"
+  },
+  "电池使用方式(1001675)": {
+    "type": "fixed_single"
+  },
+  "玩具外观(1001718)": {
+    "type": "fixed_single"
+  }
+}
